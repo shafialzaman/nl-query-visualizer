@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shafial Zaman | Portfolio</title>
+    <meta name="description" content="Portfolio of Shafial Zaman — Product / Software, ML, and Systems." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tailwind config (optional)
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["ui-sans-serif", "system-ui", "Inter", "Segoe UI", "Roboto", "Helvetica", "Arial"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Subtle background grid */
+      .bg-grid {
+        background-image: radial-gradient(rgba(120,120,120,0.12) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <!-- Top gradient + grid -->
+    <div class="pointer-events-none fixed inset-0 bg-grid opacity-70 dark:opacity-40"></div>
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-64 bg-gradient-to-b from-zinc-100 to-transparent dark:from-zinc-900"></div>
+
+    <!-- NAV -->
+    <header class="sticky top-0 z-50 backdrop-blur bg-white/70 dark:bg-zinc-950/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+        <a href="#home" class="font-semibold tracking-tight">
+          <span class="text-zinc-600 dark:text-zinc-400">/</span> shafial
+        </a>
+
+        <nav class="hidden md:flex gap-6 text-sm text-zinc-600 dark:text-zinc-300">
+          <a class="hover:text-zinc-900 dark:hover:text-white" href="#about">About</a>
+          <a class="hover:text-zinc-900 dark:hover:text-white" href="#experience">Experience</a>
+          <a class="hover:text-zinc-900 dark:hover:text-white" href="#projects">Projects</a>
+          <a class="hover:text-zinc-900 dark:hover:text-white" href="#skills">Skills</a>
+          <a class="hover:text-zinc-900 dark:hover:text-white" href="#contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="themeBtn"
+            class="rounded-xl border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-900"
+            aria-label="Toggle theme"
+          >
+            🌙
+          </button>
+          <a
+            href="#contact"
+            class="rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-sm font-medium hover:opacity-90"
+          >
+            Let’s talk
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="home" class="relative">
+      <!-- HERO -->
+      <section class="mx-auto max-w-6xl px-4 pt-16 pb-10">
+        <div class="grid md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-8">
+            <p class="text-sm text-zinc-600 dark:text-zinc-400">Product • Systems • ML</p>
+            <h1 class="mt-2 text-4xl md:text-6xl font-semibold tracking-tight">
+              I build <span class="underline decoration-4 underline-offset-8 decoration-zinc-300 dark:decoration-zinc-700">high-leverage</span>
+              software that ships.
+            </h1>
+            <p class="mt-5 text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
+              I’m Shafial Zaman — a Product Manager at Tesla working on supply chain processes, databases, and data pipelines.
+              I like turning messy workflows into clean systems (and occasionally training models).
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                class="rounded-2xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-5 py-3 text-sm font-medium hover:opacity-90"
+              >
+                View projects
+              </a>
+              <a
+                href="#experience"
+                class="rounded-2xl border border-zinc-200 dark:border-zinc-800 px-5 py-3 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                Work history
+              </a>
+              <a
+                href="https://linkedin.com/in/shafialzaman"
+                target="_blank"
+                rel="noreferrer"
+                class="rounded-2xl border border-zinc-200 dark:border-zinc-800 px-5 py-3 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://github.com/shafialzaman"
+                target="_blank"
+                rel="noreferrer"
+                class="rounded-2xl border border-zinc-200 dark:border-zinc-800 px-5 py-3 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                GitHub ↗
+              </a>
+            </div>
+
+            <div class="mt-10 grid sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 bg-white/60 dark:bg-zinc-950/30">
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Focus</p>
+                <p class="mt-1 font-medium">Enterprise systems</p>
+              </div>
+              <div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 bg-white/60 dark:bg-zinc-950/30">
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Tooling</p>
+                <p class="mt-1 font-medium">Python • SQL • C#</p>
+              </div>
+              <div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 bg-white/60 dark:bg-zinc-950/30">
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Interests</p>
+                <p class="mt-1 font-medium">ML • Infra • Cars</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD -->
+          <aside class="md:col-span-4">
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/70 dark:bg-zinc-950/40 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold">Quick info</p>
+                <span class="text-xs rounded-full border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-zinc-600 dark:text-zinc-400">
+                  Available
+                </span>
+              </div>
+
+              <div class="mt-5 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-zinc-500 dark:text-zinc-400">Location</span>
+                  <span>Bay Area, CA</span>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-zinc-500 dark:text-zinc-400">Email</span>
+                  <a class="hover:underline" href="mailto:shafialzaman@berkeley.edu">shafialzaman@berkeley.edu</a>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-zinc-500 dark:text-zinc-400">Website</span>
+                  <a class="hover:underline" href="https://shafialzaman.netlify.app" target="_blank" rel="noreferrer">
+                    shafialzaman.netlify.app ↗
+                  </a>
+                </div>
+              </div>
+
+              <hr class="my-6 border-zinc-200 dark:border-zinc-800" />
+
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">Highlights</p>
+              <ul class="mt-3 space-y-2 text-sm">
+                <li class="flex gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
+                  Built automation and dashboards for enterprise workflows
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
+                  Shipped AI/ML prototypes into real business processes
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
+                  Strong cross-functional execution with engineering + ops
+                </li>
+              </ul>
+
+              <a
+                href="#contact"
+                class="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-5 py-3 text-sm font-medium hover:opacity-90"
+              >
+                Contact me
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="grid md:grid-cols-12 gap-8">
+          <div class="md:col-span-4">
+            <h2 class="text-2xl font-semibold tracking-tight">About</h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">What I do and how I work.</p>
+          </div>
+          <div class="md:col-span-8">
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                I build systems that reduce manual effort and improve correctness—usually by combining good data modeling,
+                pragmatic automation, and tight feedback loops with stakeholders.
+              </p>
+              <p class="mt-4 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                I’m comfortable working across product, engineering, and operations: writing SQL, debugging backend issues,
+                coordinating rollouts, and tracking metrics end-to-end.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">Tesla</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">UC Berkeley</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">Python</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">SQL</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">ML</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="grid md:grid-cols-12 gap-8">
+          <div class="md:col-span-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Experience</h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Recent roles & impact.</p>
+          </div>
+
+          <div class="md:col-span-8 space-y-4">
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="font-semibold">Product Manager — Tesla</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">2025–Present</p>
+              </div>
+              <ul class="mt-4 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                <li>Managed enterprise Supplier Portal supporting 3,000+ suppliers and 200+ engineers worldwide.</li>
+                <li>Worked with Python + SQL; partnered with engineers to debug backend C# issues and reduce incident load.</li>
+                <li>Supported Location Master initiatives, configuring 400+ warehouses and managing downstream data pipelines.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="font-semibold">Software Product Manager Intern — Tesla</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Jan–Aug 2024</p>
+              </div>
+              <ul class="mt-4 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                <li>Built a packaging image CNN (ResNet-based) reaching 88% accuracy for classification.</li>
+                <li>Automated SQL ETLs + KPI tracking; resolved invoice discrepancies and improved reporting reliability.</li>
+                <li>Coordinated process rollouts across hundreds of sites with measurable defect reduction.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="grid md:grid-cols-12 gap-8">
+          <div class="md:col-span-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Projects</h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">A few things I’ve built.</p>
+          </div>
+
+          <div class="md:col-span-8 grid sm:grid-cols-2 gap-4">
+            <!-- Card -->
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30 hover:shadow-sm transition">
+              <p class="font-semibold">Agentic Supplier Proposal Automation</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                LangChain + MCP tooling workflow to automate proposal validation and accelerate global engineer reviews.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">LangChain</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">MCP</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">Python</span>
+              </div>
+              <a class="mt-5 inline-block text-sm font-medium hover:underline" href="#" onclick="return false;">Case study (add link) →</a>
+            </div>
+
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30 hover:shadow-sm transition">
+              <p class="font-semibold">Materials Property ML Pipeline</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                Reproducible pipeline using Materials Project data to predict band gap / formation energy with caching + baselines.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">PyTorch</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">matminer</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">ML</span>
+              </div>
+              <a class="mt-5 inline-block text-sm font-medium hover:underline" href="#" onclick="return false;">GitHub (add link) →</a>
+            </div>
+
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30 hover:shadow-sm transition">
+              <p class="font-semibold">Kachow (C) — SIMD Conv Kernels</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                Fast 2D convolution kernels using SIMD + OpenMP for parallel speedups on CPU workloads.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">C</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">SIMD</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">OpenMP</span>
+              </div>
+              <a class="mt-5 inline-block text-sm font-medium hover:underline" href="#" onclick="return false;">Write-up (add link) →</a>
+            </div>
+
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30 hover:shadow-sm transition">
+              <p class="font-semibold">Robotic Haptic Sensing Interface</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                Single-print resistive touchscreen stack for robotic arms with real-time touch feedback via Arduino + C++.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">Arduino</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">SolidWorks</span>
+                <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs">Sensors</span>
+              </div>
+              <a class="mt-5 inline-block text-sm font-medium hover:underline" href="#" onclick="return false;">Demo (add link) →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="grid md:grid-cols-12 gap-8">
+          <div class="md:col-span-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Skills</h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Tools I reach for.</p>
+          </div>
+
+          <div class="md:col-span-8 grid sm:grid-cols-2 gap-4">
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <p class="font-semibold">Engineering</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                Python, SQL, Java, C/C++, C#, TypeScript, Git, Linux
+              </p>
+            </div>
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <p class="font-semibold">Data / ML</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                PyTorch, TensorFlow/Keras, Spark, feature engineering, model evaluation
+              </p>
+            </div>
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <p class="font-semibold">Product</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                Roadmaps, PRDs, stakeholder management, KPI design, rollout execution
+              </p>
+            </div>
+            <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/60 dark:bg-zinc-950/30">
+              <p class="font-semibold">Systems</p>
+              <p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                Debugging, ETLs, pipelines, monitoring, incident response, performance
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="mx-auto max-w-6xl px-4 py-14">
+        <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-8 bg-white/60 dark:bg-zinc-950/30">
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7">
+              <h2 class="text-3xl font-semibold tracking-tight">Let’s build something.</h2>
+              <p class="mt-3 text-zinc-700 dark:text-zinc-300">
+                Email me or ping me on LinkedIn. I’m always down to talk systems, product, or ML.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="mailto:shafialzaman@berkeley.edu"
+                  class="rounded-2xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-5 py-3 text-sm font-medium hover:opacity-90"
+                >
+                  Email
+                </a>
+                <a
+                  href="https://linkedin.com/in/shafialzaman"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="rounded-2xl border border-zinc-200 dark:border-zinc-800 px-5 py-3 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href="https://github.com/shafialzaman"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="rounded-2xl border border-zinc-200 dark:border-zinc-800 px-5 py-3 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white/70 dark:bg-zinc-950/40">
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Copy/paste</p>
+                <div class="mt-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 bg-white dark:bg-zinc-950">
+                  <p class="text-sm font-mono break-all">shafialzaman@berkeley.edu</p>
+                  <p class="mt-2 text-sm font-mono break-all">linkedin.com/in/shafialzaman</p>
+                  <p class="mt-2 text-sm font-mono break-all">github.com/shafialzaman</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-10 pb-10 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          © <span id="year"></span> Shafial Zaman. Built with HTML + Tailwind.
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      // Dark mode toggle (persist)
+      const themeBtn = document.getElementById("themeBtn");
+      const root = document.documentElement;
+
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark") root.classList.add("dark");
+      themeBtn.textContent = root.classList.contains("dark") ? "☀️" : "🌙";
+
+      themeBtn.addEventListener("click", () => {
+        root.classList.toggle("dark");
+        localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+        themeBtn.textContent = root.classList.contains("dark") ? "☀️" : "🌙";
+      });
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

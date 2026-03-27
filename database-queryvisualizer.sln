@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SqlGuardService", "SqlGuardService\SqlGuardService.csproj", "{C484D9EE-CE63-5845-F6B0-81D1060B863A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C484D9EE-CE63-5845-F6B0-81D1060B863A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C484D9EE-CE63-5845-F6B0-81D1060B863A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C484D9EE-CE63-5845-F6B0-81D1060B863A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C484D9EE-CE63-5845-F6B0-81D1060B863A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FFD4B093-A02A-4779-820C-E605F34911C6}
+	EndGlobalSection
+EndGlobal

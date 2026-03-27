@@ -1,0 +1,36 @@
+# Database Query Visualizer - Python Dependencies
+
+# Web Framework
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+
+# HTTP Client
+httpx==0.26.0
+
+# Data Processing
+pandas==2.2.0
+numpy==1.26.4
+
+# Visualization
+matplotlib==3.8.3
+plotly==5.18.0
+kaleido==0.2.1  # For plotly image export
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.6.1
+
+# SQL Parsing / AST Validation
+sqlglot>=20.0.0
+
+# BigQuery (optional — only needed when DB_TYPE=bigquery)
+# Uncomment if using BigQuery:
+# google-cloud-bigquery==3.17.2
+# google-auth==2.27.0
+# db-dtypes==1.2.0
+
+# Development
+pytest==8.0.0
+pytest-asyncio==0.23.4
+black==24.1.1
+ruff==0.2.1

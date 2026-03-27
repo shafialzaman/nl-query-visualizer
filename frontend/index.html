@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueryAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-0: #0a0a0a;
+      --bg-1: #111111;
+      --bg-2: #191919;
+      --bg-3: #222222;
+      --border: rgba(255,255,255,0.07);
+      --border-md: rgba(255,255,255,0.11);
+      --text-0: #ededed;
+      --text-1: #a1a1a1;
+      --text-2: #5a5a5a;
+      --accent: #7c5cf6;
+      --accent-dim: rgba(124,92,246,0.12);
+      --accent-border: rgba(124,92,246,0.3);
+      --green: #3ecf8e;
+      --red: #ef4444;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-0);
+      color: var(--text-0);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+    /* ── Layout ─────────────────────────────────────────── */
+    .app { display: flex; height: 100vh; }
+
+    /* ── Sidebar ─────────────────────────────────────────── */
+    .sidebar {
+      width: 252px; min-width: 252px;
+      background: var(--bg-1);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 14px 10px; gap: 2px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 9px;
+      padding: 6px 8px 14px;
+    }
+    .logo-mark {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #7c5cf6, #a78bfa);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-name { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+    .logo-sub { font-size: 10px; color: var(--text-2); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .new-chat-btn {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 9px 10px;
+      background: transparent;
+      border: 1px solid var(--border-md); border-radius: 8px;
+      color: var(--text-0); font-size: 13px; font-family: inherit;
+      cursor: pointer; transition: all 0.15s ease; margin-bottom: 10px;
+    }
+    .new-chat-btn:hover { background: var(--bg-2); border-color: var(--accent); }
+
+    .sidebar-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--text-2);
+      padding: 0 8px 6px;
+    }
+    .session-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1px; }
+    .session-item {
+      padding: 8px 10px; border-radius: 7px;
+      font-size: 12.5px; color: var(--text-1);
+      cursor: pointer; transition: all 0.12s ease;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      border: 1px solid transparent;
+    }
+    .session-item:hover { background: var(--bg-2); color: var(--text-0); }
+    .session-item.active { background: var(--accent-dim); border-color: var(--accent-border); color: var(--text-0); }
+    .session-empty { font-size: 12px; color: var(--text-2); padding: 8px 10px; }
+
+    /* ── Main ───────────────────────────────────────────── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+    /* ── Messages ────────────────────────────────────────── */
+    .messages { flex: 1; overflow-y: auto; padding: 40px 0 8px; }
+    .msg-wrap { max-width: 740px; margin: 0 auto; padding: 0 28px; }
+    .message { margin-bottom: 28px; animation: msgIn 0.18s ease; }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* User bubble */
+    .user-msg { display: flex; justify-content: flex-end; }
+    .user-bubble {
+      background: var(--bg-2); border: 1px solid var(--border-md);
+      border-radius: 16px 16px 4px 16px;
+      padding: 11px 15px; max-width: 68%;
+      font-size: 14px; line-height: 1.6; color: var(--text-0);
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* AI message */
+    .ai-msg { display: flex; gap: 13px; align-items: flex-start; }
+    .ai-avatar {
+      width: 30px; height: 30px; min-width: 30px;
+      background: linear-gradient(135deg, #7c5cf6, #a78bfa);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .ai-body { flex: 1; min-width: 0; font-size: 14px; line-height: 1.65; }
+
+    /* Row pill */
+    .row-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px;
+      background: var(--accent-dim); border: 1px solid var(--accent-border);
+      border-radius: 20px; font-size: 11px; color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    /* SQL block */
+    .sql-block { margin: 10px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .sql-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 13px;
+      background: rgba(255,255,255,0.025); border-bottom: 1px solid var(--border);
+    }
+    .sql-label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-2);
+    }
+    .copy-btn {
+      font-size: 11px; color: var(--text-2);
+      background: none; border: none; cursor: pointer; font-family: inherit;
+      padding: 3px 8px; border-radius: 4px; transition: all 0.12s;
+    }
+    .copy-btn:hover { background: var(--bg-3); color: var(--text-0); }
+
+    .sql-block pre { margin: 0; padding: 13px; overflow-x: auto; background: #0d1117 !important; }
+    .sql-block code { font-family: 'JetBrains Mono', 'Fira Code', monospace !important; font-size: 12.5px !important; }
+    .hljs { background: #0d1117 !important; padding: 0 !important; }
+
+    /* Chart */
+    .chart-wrap {
+      margin: 10px 0; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; background: var(--bg-2);
+    }
+    .chart-wrap img { width: 100%; display: block; }
+
+    /* Table */
+    .table-wrap {
+      margin: 10px 0; border: 1px solid var(--border);
+      border-radius: 10px; overflow: auto; max-height: 340px;
+    }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .data-table th {
+      background: rgba(255,255,255,0.035); border-bottom: 1px solid var(--border);
+      padding: 9px 13px; text-align: left; font-weight: 600;
+      color: var(--text-1); font-size: 11px; letter-spacing: 0.03em;
+      white-space: nowrap; position: sticky; top: 0;
+    }
+    .data-table td {
+      padding: 8px 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      color: var(--text-0); white-space: nowrap;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .table-more { font-size: 11px; color: var(--text-2); padding: 7px 13px; border-top: 1px solid var(--border); }
+
+    /* Insights */
+    .insights-card {
+      margin: 10px 0 0; padding: 11px 13px;
+      background: var(--accent-dim); border: 1px solid var(--accent-border);
+      border-radius: 10px; font-size: 13px; color: var(--text-1); line-height: 1.7;
+    }
+    .insights-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
+    }
+
+    /* Stats */
+    .stats-row { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+    .chip {
+      display: flex; align-items: center; gap: 4px;
+      padding: 3px 8px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 20px; font-size: 11px; color: var(--text-2);
+    }
+    .chip.cached { background: rgba(62,207,142,0.07); border-color: rgba(62,207,142,0.3); color: var(--green); }
+
+    /* Error */
+    .error-card {
+      padding: 11px 13px;
+      background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 10px; font-size: 13px; color: #f87171; line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* Loading */
+    .loading-dots { display: flex; gap: 5px; align-items: center; padding: 3px 0; }
+    .dot {
+      width: 7px; height: 7px;
+      background: var(--accent); border-radius: 50%;
+      animation: dotPulse 1.3s ease-in-out infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.18s; }
+    .dot:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.75); }
+      40%           { opacity: 1;    transform: scale(1); }
+    }
+    .loading-stage { font-size: 12px; color: var(--text-2); margin-top: 6px; }
+
+    /* ── Empty state ─────────────────────────────────────── */
+    .empty-state {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100%; text-align: center; padding: 40px;
+    }
+    .empty-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, #7c5cf6, #a78bfa);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .empty-title { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .empty-sub { font-size: 14px; color: var(--text-1); max-width: 360px; line-height: 1.6; margin-bottom: 28px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .eg-chip {
+      padding: 8px 14px;
+      background: var(--bg-2); border: 1px solid var(--border-md);
+      border-radius: 20px; font-size: 12.5px; color: var(--text-1);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .eg-chip:hover { background: var(--bg-3); border-color: var(--accent); color: var(--text-0); }
+
+    /* ── Input ───────────────────────────────────────────── */
+    .input-zone {
+      border-top: 1px solid var(--border);
+      background: var(--bg-0);
+      padding: 14px 28px 20px;
+    }
+    .input-inner { max-width: 740px; margin: 0 auto; }
+    .input-box {
+      background: var(--bg-2); border: 1px solid var(--border-md);
+      border-radius: 13px; overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-box:focus-within {
+      border-color: rgba(124,92,246,0.55);
+      box-shadow: 0 0 0 3px rgba(124,92,246,0.1);
+    }
+    .input-toolbar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 13px 0;
+    }
+    .mode-group { display: flex; background: var(--bg-3); border-radius: 7px; padding: 2px; gap: 2px; }
+    .mode-btn {
+      padding: 4px 11px; font-size: 11.5px; font-weight: 500;
+      font-family: inherit; border: none; border-radius: 5px;
+      cursor: pointer; transition: all 0.12s;
+      color: var(--text-2); background: transparent;
+    }
+    .mode-btn.active { background: var(--bg-1); color: var(--text-0); }
+    .chart-sel {
+      font-size: 11.5px; font-family: inherit;
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: 7px; color: var(--text-1);
+      padding: 5px 9px; cursor: pointer; outline: none;
+    }
+    .input-row {
+      display: flex; align-items: flex-end; gap: 10px;
+      padding: 10px 13px 12px;
+    }
+    #queryInput {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-size: 14px; font-family: inherit; color: var(--text-0);
+      resize: none; min-height: 22px; max-height: 180px; line-height: 1.6;
+      overflow-y: auto;
+    }
+    #queryInput::placeholder { color: var(--text-2); }
+    .send-btn {
+      width: 34px; height: 34px; min-width: 34px;
+      background: var(--accent); border: none; border-radius: 8px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .send-btn:hover { background: #6a52e0; transform: scale(1.06); }
+    .send-btn:disabled { background: var(--bg-3); cursor: not-allowed; transform: none; }
+    .input-hint { text-align: center; font-size: 11px; color: var(--text-2); margin-top: 9px; }
+    .input-hint kbd {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-3); padding: 1px 5px;
+      border-radius: 3px; font-size: 10px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">QueryAI</div>
+        <div class="logo-sub">Natural Language Analytics</div>
+      </div>
+    </div>
+
+    <button class="new-chat-btn" onclick="newChat()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      New Chat
+    </button>
+
+    <div class="sidebar-label">Recent</div>
+    <div class="session-list" id="sessionList"></div>
+  </aside>
+
+  <!-- ── Main ───────────────────────────────────────────── -->
+  <div class="main">
+    <div class="messages" id="messages">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h1 class="empty-title">Ask your data anything</h1>
+        <p class="empty-sub">Query BigQuery with natural language. I'll generate the SQL, run it, and visualize the results — and remember your follow-ups.</p>
+        <div class="examples">
+          <div class="eg-chip" onclick="useExample(this)">Top artists by number of tracks</div>
+          <div class="eg-chip" onclick="useExample(this)">Total revenue by country</div>
+          <div class="eg-chip" onclick="useExample(this)">Best selling genres</div>
+          <div class="eg-chip" onclick="useExample(this)">Monthly revenue trend</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-zone">
+      <div class="input-inner">
+        <div class="input-box">
+          <div class="input-toolbar">
+            <div class="mode-group">
+              <button class="mode-btn active" id="nlBtn" onclick="setMode('nl')">Natural Language</button>
+              <button class="mode-btn" id="sqlBtn" onclick="setMode('sql')">SQL</button>
+            </div>
+            <select class="chart-sel" id="datasetSel" onchange="onDatasetChange(this)">
+              <option value="">Dataset: Loading…</option>
+            </select>
+            <select class="chart-sel" id="chartSel">
+              <option value="auto">Auto chart</option>
+              <option value="bar">Bar</option>
+              <option value="line">Line</option>
+              <option value="pie">Pie</option>
+              <option value="scatter">Scatter</option>
+              <option value="table">Table only</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <textarea
+              id="queryInput"
+              placeholder="Ask anything about your data…"
+              rows="1"
+              oninput="autoGrow(this)"
+              onkeydown="onKey(event)"
+            ></textarea>
+            <button class="send-btn" id="sendBtn" onclick="submit()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="input-hint">
+          <kbd>↵</kbd> send &nbsp;·&nbsp; <kbd>⇧↵</kbd> newline &nbsp;·&nbsp; Follow-ups remember context
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ─── Config ────────────────────────────────────────────── */
+  const API = 'http://localhost:8000';
+
+  /* ─── State ─────────────────────────────────────────────── */
+  let mode      = 'nl';
+  let loading   = false;
+  let sessionId = null;
+  let turnCount = 0;
+  const sqlStore = {};
+  let sqlCtr = 0;
+  let sessions = JSON.parse(localStorage.getItem('qai_sessions') || '[]');
+  let datasets = [];
+  let currentDataset = null;
+
+  /* ─── Init ──────────────────────────────────────────────── */
+  function init() {
+    sessionId = genId();
+    renderSidebar();
+    document.getElementById('queryInput').focus();
+    loadDatasets();
+  }
+
+  function genId() { return 'sess_' + Math.random().toString(36).slice(2, 11); }
+
+  /* ─── Mode ──────────────────────────────────────────────── */
+  function setMode(m) {
+    mode = m;
+    document.getElementById('nlBtn').classList.toggle('active', m === 'nl');
+    document.getElementById('sqlBtn').classList.toggle('active', m === 'sql');
+    document.getElementById('queryInput').placeholder =
+      m === 'nl' ? 'Ask anything about your data…' : 'SELECT * FROM table WHERE …';
+  }
+
+  function onDatasetChange(el) {
+    currentDataset = el.value || null;
+  }
+
+  /* ─── Input ─────────────────────────────────────────────── */
+  function autoGrow(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 180) + 'px';
+  }
+
+  function onKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
+  }
+
+  function useExample(el) {
+    document.getElementById('queryInput').value = el.textContent;
+    autoGrow(document.getElementById('queryInput'));
+    submit();
+  }
+
+  /* ─── New chat ──────────────────────────────────────────── */
+  function newChat() {
+    sessionId = genId();
+    turnCount = 0;
+    const msgs = document.getElementById('messages');
+    msgs.innerHTML = '';
+    msgs.appendChild(emptyState());
+    renderSidebar();
+    const inp = document.getElementById('queryInput');
+    inp.value = ''; inp.style.height = 'auto'; inp.focus();
+  }
+
+  function emptyState() {
+    const d = document.createElement('div');
+    d.id = 'emptyState'; d.className = 'empty-state';
+    d.innerHTML = `
+      <div class="empty-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <h1 class="empty-title">Ask your data anything</h1>
+      <p class="empty-sub">Query BigQuery with natural language. I'll generate the SQL, run it, and visualize the results — and remember your follow-ups.</p>
+      <div class="examples">
+        <div class="eg-chip" onclick="useExample(this)">Top artists by number of tracks</div>
+        <div class="eg-chip" onclick="useExample(this)">Total revenue by country</div>
+        <div class="eg-chip" onclick="useExample(this)">Best selling genres</div>
+        <div class="eg-chip" onclick="useExample(this)">Monthly revenue trend</div>
+      </div>`;
+    return d;
+  }
+
+  /* ─── Sidebar ────────────────────────────────────────────── */
+  function renderSidebar() {
+    const el = document.getElementById('sessionList');
+    if (!sessions.length) {
+      el.innerHTML = '<div class="session-empty">No previous chats</div>';
+      return;
+    }
+    el.innerHTML = sessions.slice(0, 24).map(s => `
+      <div class="session-item ${s.id === sessionId ? 'active' : ''}"
+           onclick="switchSession('${s.id}')" title="${esc(s.first)}">
+        ${esc(s.first.length > 42 ? s.first.slice(0, 42) + '…' : s.first)}
+      </div>`).join('');
+  }
+
+  function switchSession(id) { sessionId = id; renderSidebar(); }
+
+  /* ─── Submit ─────────────────────────────────────────────── */
+  async function submit() {
+    const inp = document.getElementById('queryInput');
+    const q = inp.value.trim();
+    if (!q || loading) return;
+    const chart = document.getElementById('chartSel').value;
+
+    const es = document.getElementById('emptyState');
+    if (es) es.remove();
+
+    if (turnCount === 0) {
+      sessions.unshift({ id: sessionId, first: q, ts: Date.now() });
+      localStorage.setItem('qai_sessions', JSON.stringify(sessions.slice(0, 30)));
+      renderSidebar();
+    }
+    turnCount++;
+
+    inp.value = ''; inp.style.height = 'auto';
+    addUserMsg(q);
+
+    const loader = addLoader();
+    loading = true;
+    document.getElementById('sendBtn').disabled = true;
+
+    try {
+      let res, data;
+      if (mode === 'nl') {
+        res = await fetch(`${API}/query/natural`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q, chart_type: chart, session_id: sessionId, dataset: currentDataset })
+        });
+      } else {
+        res = await fetch(`${API}/query/sql`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sql: q, chart_type: chart, dataset: currentDataset })
+        });
+      }
+      data = await res.json();
+      loader.remove();
+      if (!res.ok) addErrorMsg(data.detail || 'Something went wrong.');
+      else addAIMsg(data);
+    } catch (err) {
+      loader.remove();
+      addErrorMsg(`Cannot reach backend at ${API}.\nIs the server running?\n\n${err.message}`);
+    } finally {
+      loading = false;
+      document.getElementById('sendBtn').disabled = false;
+      inp.focus();
+    }
+  }
+
+  /* ─── Message helpers ────────────────────────────────────── */
+  function appendWrap(html) {
+    const d = document.createElement('div');
+    d.className = 'msg-wrap';
+    d.innerHTML = html;
+    document.getElementById('messages').appendChild(d);
+    scrollDown();
+    return d;
+  }
+
+  function addUserMsg(text) {
+    appendWrap(`<div class="message user-msg"><div class="user-bubble">${esc(text)}</div></div>`);
+  }
+
+  function addLoader() {
+    const d = appendWrap(`
+      <div class="message ai-msg">
+        ${avatarHTML()}
+        <div class="ai-body">
+          <div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="loading-stage" id="lstage">Generating SQL…</div>
+        </div>
+      </div>`);
+    const stages = ['Generating SQL…','Validating query…','Executing on BigQuery…','Building visualization…'];
+    let i = 0;
+    d._iv = setInterval(() => {
+      i = (i + 1) % stages.length;
+      const el = d.querySelector('#lstage');
+      if (el) el.textContent = stages[i];
+    }, 1100);
+    const origRemove = d.remove.bind(d);
+    d.remove = () => { clearInterval(d._iv); origRemove(); };
+    return d;
+  }
+
+  function addErrorMsg(msg) {
+    appendWrap(`
+      <div class="message ai-msg">
+        <div class="ai-avatar" style="background:linear-gradient(135deg,#ef4444,#f87171);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div class="ai-body"><div class="error-card">${esc(msg)}</div></div>
+      </div>`);
+  }
+
+  function addAIMsg(data) {
+    const sid = 'sql_' + (++sqlCtr);
+    sqlStore[sid] = data.sql || '';
+
+    let html = '';
+
+    // Row count pill
+    html += `<div class="row-pill">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <line x1="3" y1="9" x2="21" y2="9"/>
+        <line x1="3" y1="15" x2="21" y2="15"/>
+      </svg>
+      ${(data.row_count || 0).toLocaleString()} rows
+    </div>`;
+
+    // SQL block
+    if (data.sql) {
+      html += `
+      <div class="sql-block">
+        <div class="sql-head">
+          <span class="sql-label">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+            SQL
+          </span>
+          <button class="copy-btn" data-sid="${sid}" onclick="copySql(this)">Copy</button>
+        </div>
+        <pre><code class="language-sql">${esc(data.sql)}</code></pre>
+      </div>`;
+    }
+
+    // Chart or table
+    if (data.chart_base64 && data.chart_type !== 'table') {
+      html += `<div class="chart-wrap"><img src="data:image/png;base64,${data.chart_base64}" alt="Chart" /></div>`;
+    } else if (data.data && data.data.length > 0) {
+      html += buildTable(data.columns, data.data);
+    }
+
+    // Insights
+    if (data.insights) {
+      html += `<div class="insights-card"><div class="insights-label">✦ Insights</div>${esc(data.insights)}</div>`;
+    }
+
+    // Stats
+    const chips = [];
+    if (data.execution_time_ms) chips.push(`<div class="chip">${clockSVG()}${Math.round(data.execution_time_ms)}ms</div>`);
+    if (data.bytes_processed)   chips.push(`<div class="chip">${fmtBytes(data.bytes_processed)} processed</div>`);
+    if (data.cached)            chips.push(`<div class="chip cached">${refreshSVG()} cached</div>`);
+    if (chips.length) html += `<div class="stats-row">${chips.join('')}</div>`;
+
+    const d = appendWrap(`
+      <div class="message ai-msg">
+        ${avatarHTML()}
+        <div class="ai-body">${html}</div>
+      </div>`);
+
+    d.querySelectorAll('pre code').forEach(b => hljs.highlightElement(b));
+  }
+
+  /* ─── Table ──────────────────────────────────────────────── */
+  function buildTable(cols, rows) {
+    if (!cols || !cols.length) return '';
+    const max = 50;
+    const shown = rows.slice(0, max);
+    const th = cols.map(c => `<th>${esc(c)}</th>`).join('');
+    const trs = shown.map(r =>
+      `<tr>${cols.map(c => `<td>${esc(String(r[c] ?? ''))}</td>`).join('')}</tr>`
+    ).join('');
+    const more = rows.length > max
+      ? `<div class="table-more">Showing ${max} of ${rows.length.toLocaleString()} rows</div>` : '';
+    return `<div class="table-wrap">
+      <table class="data-table"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>
+      ${more}
+    </div>`;
+  }
+
+  /* ─── Copy SQL ───────────────────────────────────────────── */
+  async function copySql(btn) {
+    try {
+      await navigator.clipboard.writeText(sqlStore[btn.dataset.sid] || '');
+      btn.textContent = 'Copied!';
+    } catch {
+      btn.textContent = 'Failed';
+    }
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  }
+
+  /* ─── Tiny helpers ───────────────────────────────────────── */
+  function avatarHTML() {
+    return `<div class="ai-avatar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+      </svg>
+    </div>`;
+  }
+
+  function clockSVG() {
+    return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+  }
+
+  function refreshSVG() {
+    return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`;
+  }
+
+  function fmtBytes(b) {
+    if (!b) return '';
+    if (b < 1024)       return b + ' B';
+    if (b < 1048576)    return (b / 1024).toFixed(1) + ' KB';
+    if (b < 1073741824) return (b / 1048576).toFixed(1) + ' MB';
+    return (b / 1073741824).toFixed(2) + ' GB';
+  }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function scrollDown() {
+    const m = document.getElementById('messages');
+    m.scrollTop = m.scrollHeight;
+  }
+
+  async function loadDatasets() {
+    try {
+      const res = await fetch(`${API}/datasets`);
+      const data = await res.json();
+      datasets = Array.isArray(data) ? data : (data.datasets || []);
+      const sel = document.getElementById('datasetSel');
+      if (!sel) return;
+
+      if (!datasets.length) {
+        sel.innerHTML = '<option value="">Default dataset</option>';
+        currentDataset = null;
+        return;
+      }
+
+      sel.innerHTML = datasets
+        .map(d => `<option value="${esc(d.id)}">${esc(d.label)}</option>`)
+        .join('');
+
+      currentDataset = datasets[0].id;
+    } catch (err) {
+      console.error('Failed to load datasets', err);
+      const sel = document.getElementById('datasetSel');
+      if (sel) sel.innerHTML = '<option value="">Dataset: offline demo</option>';
+      currentDataset = null;
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
